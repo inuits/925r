@@ -411,8 +411,10 @@ class UserInfoAdmin(admin.ModelAdmin):
     def user_groups(self, obj):
         return format_html('<br>'.join(str(x) for x in list(obj.user.groups.all())))
 
-    list_display = ('__str__', 'user', 'gender', 'birth_date', 'user_groups', 'country', 'join_date')
-    list_filter = ('gender', 'user__groups', ('country', CountryFilter))
+    list_display = ('__str__', 'user', 'gender', 'birth_date', 'user_groups', 'country', 'join_date',
+                    'timesheet_reminders')
+    list_filter = ('gender', 'user__groups', ('country', CountryFilter), 'timesheet_reminders')
+    list_editable = ('timesheet_reminders',)
     search_fields = ('user__username', 'user__email', 'user__first_name', 'user__last_name',)
     ordering = ('user',)
     autocomplete_fields = ('user',)
