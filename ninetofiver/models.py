@@ -392,6 +392,7 @@ class UserInfo(BaseModel):
     country = CountryField(null=True, blank=True)
     phone_number = PhoneNumberField(blank=True)
     redmine_id = models.CharField(max_length=255, blank=True, null=True)
+    timesheet_reminders = models.BooleanField(default=True)
 
     def __str__(self):
         """Return a string representation."""

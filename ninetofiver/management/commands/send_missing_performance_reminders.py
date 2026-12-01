@@ -26,7 +26,8 @@ class Command(BaseCommand):
         """Send a reminder about working days with missing performance."""
         # Fetch all active users
         users = (auth_models.User.objects
-                 .filter(is_active=True))
+                 .filter(is_active=True)
+                 .exclude(userinfo__timesheet_reminders=False))
          
         # Get range info for all users for yesterday
         yesterday = datetime.date.today() - datetime.timedelta(days=1)
