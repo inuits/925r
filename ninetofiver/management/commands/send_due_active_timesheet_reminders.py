@@ -39,7 +39,8 @@ class Command(BaseCommand):
                                  .filter(Q(year__lte=date.year - 1) | Q(year=date.year, month__lte=date.month),
                                          status=models.STATUS_ACTIVE)
                                  .exclude(user__email__isnull=True)
-                                 .exclude(user__email__exact=''))
+                                 .exclude(user__email__exact='')
+                                 .exclude(user__userinfo__timesheet_reminders=False))
         due_active_timesheet_count = due_active_timesheets.count()
         log.info('%s due active timesheet(s) found' % due_active_timesheet_count)
 
