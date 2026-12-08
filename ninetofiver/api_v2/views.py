@@ -124,21 +124,21 @@ class ContractViewSet(viewsets.ReadOnlyModelViewSet):
         return self.queryset.filter(contractuser__user=self.request.user)
 
 
-class IsSuperUser(permissions.BasePermission):
-    """Allow access only to super administrators."""
+class IsStaff(permissions.BasePermission):
+    """Allow access only to staff and super administrators."""
 
     def has_permission(self, request, view):
-        return bool(request.user and request.user.is_superuser)
+        return bool(request.user and (request.user.is_staff or request.user.is_superuser))
 
 
 class AdminPerformanceViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
-    """List performances of every type across all users (super-admin only).
+    """List performances of every type across all users (staff only).
 
     Unlike PerformanceViewSet this is not scoped to the requesting user, so it
     can migrate a contract's full time-entry history. Filter with ?contract=<id>.
     """
 
-    permission_classes = (IsSuperUser,)
+    permission_classes = (IsStaff,)
     serializer_class = serializers.AdminPerformanceSerializer
     queryset = (models.Performance.objects.all()
                 .select_related('timesheet', 'timesheet__user', 'contract', 'contract__customer')
@@ -153,12 +153,12 @@ class AdminPerformanceViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
 
 
 class AdminInvoiceViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
-    """List invoices across all contracts (super-admin only), for migrating invoiced history.
+    """List invoices across all contracts (staff only), for migrating invoiced history.
 
     Filter with ?contract=<id>.
     """
 
-    permission_classes = (IsSuperUser,)
+    permission_classes = (IsStaff,)
     serializer_class = serializers.AdminInvoiceSerializer
     queryset = (models.Invoice.objects.all()
                 .select_related('contract', 'contract__customer')
@@ -173,9 +173,9 @@ class AdminInvoiceViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
 
 
 class AdminContractUserViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
-    """List contract assignments across all users (super-admin only)."""
+    """List contract assignments across all users (staff only)."""
 
-    permission_classes = (IsSuperUser,)
+    permission_classes = (IsStaff,)
     serializer_class = serializers.AdminContractUserSerializer
     filterset_class = filters.ContractUserFilter
     queryset = (models.ContractUser.objects.all()
@@ -185,9 +185,9 @@ class AdminContractUserViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
 
 
 class AdminContractViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
-    """List contracts across all users (super-admin only)."""
+    """List contracts across all users (staff only)."""
 
-    permission_classes = (IsSuperUser,)
+    permission_classes = (IsStaff,)
     serializer_class = serializers.ContractSerializer
     filterset_class = filters.ContractFilter
     queryset = (models.Contract.objects.all()

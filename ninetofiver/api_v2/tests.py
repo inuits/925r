@@ -527,9 +527,18 @@ class AdminContractAPITestCase(testcases.ListAPITestCaseMixin, testcases.BaseRES
     def get_object(self, factory):
         return factory.create(company=self.company, customer=self.customer)
 
-    def test_non_superuser_forbidden(self):
-        """Test that a non-superuser cannot list admin contracts."""
+    def test_non_staff_forbidden(self):
+        """Test that a non-staff user cannot list admin contracts."""
         regular_user = factories.UserFactory.create()
         self.client.force_authenticate(regular_user)
         response = self.client.get(reverse('ninetofiver_api_v2:admin-contract-list'))
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_staff_lists_every_contract(self):
+        """Test that a staff user who is not a superuser lists contracts they are not assigned to."""
+        self.get_object(self.factory_class)
+        staff_user = factories.UserFactory.create(is_staff=True)
+        self.client.force_authenticate(staff_user)
+        response = self.client.get(reverse('ninetofiver_api_v2:admin-contract-list'))
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data['count'], models.Contract.objects.count())
