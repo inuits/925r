@@ -578,7 +578,7 @@ class ContractUserSerializer(BasicSerializer):
 
 
 class AdminContractUserSerializer(ContractUserSerializer):
-    """Contract user serializer exposing the assigned user (super-admin only)."""
+    """Contract user serializer exposing the assigned user (staff only)."""
 
     user = serializers.SerializerMethodField()
 
@@ -661,7 +661,7 @@ def _admin_user_payload(user):
 
 
 class AdminActivityPerformanceSerializer(ActivityPerformanceSerializer):
-    """Activity performance serializer exposing the performing user (super-admin only)."""
+    """Activity performance serializer exposing the performing user (staff only)."""
 
     user = serializers.SerializerMethodField()
     multiplier = serializers.SerializerMethodField()
@@ -697,7 +697,7 @@ class PerformanceSerializer(BasePolymorphicSerializer):
 
 
 class AdminStandbyPerformanceSerializer(StandbyPerformanceSerializer):
-    """Standby performance serializer exposing the performing user (super-admin only)."""
+    """Standby performance serializer exposing the performing user (staff only)."""
 
     user = serializers.SerializerMethodField()
 
@@ -711,7 +711,7 @@ class AdminStandbyPerformanceSerializer(StandbyPerformanceSerializer):
 
 
 class AdminPerformanceSerializer(BasePolymorphicSerializer):
-    """Polymorphic performance serializer across all types (super-admin only)."""
+    """Polymorphic performance serializer across all types (staff only)."""
 
     def get_serializer_map(self):
         return {
@@ -721,7 +721,7 @@ class AdminPerformanceSerializer(BasePolymorphicSerializer):
 
 
 class AdminInvoiceSerializer(BasicSerializer):
-    """Invoice with its total and contract, for migrating invoiced history (super-admin only)."""
+    """Invoice with its total and contract, for migrating invoiced history (staff only)."""
 
     contract = MinimalContractSerializer()
     total_amount = serializers.SerializerMethodField()
